@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Espaçamento & Elevação — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+  .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; margin-top: 8px; }
+  .section-label {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-2); margin: 28px 0 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content:""; width: 24px; height: 1.5px; background: var(--text); }
+
+  /* Spacing scale */
+  .sp-row {
+    display: grid; grid-template-columns: 60px 100px 1fr 80px;
+    gap: 14px; align-items: center;
+    padding: 10px 0; border-bottom: 1px dashed var(--border-soft);
+    font-family: var(--ff-mono); font-size: 12px;
+  }
+  .sp-row .name { font-weight: 700; color: var(--text); }
+  .sp-row .token { color: var(--text-3); }
+  .sp-row .bar {
+    height: 18px; background: var(--racha-lime);
+    border: 1.5px solid var(--text); border-radius: 3px;
+  }
+  .sp-row .px { text-align: right; color: var(--text-2); }
+
+  /* Radii */
+  .radii { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .rad {
+    aspect-ratio: 1;
+    border: 1.5px solid var(--border);
+    background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+    display: grid; place-items: end center; padding: 8px;
+    font-family: var(--ff-mono); font-size: 10px;
+    color: var(--text-2); letter-spacing: 0.08em;
+    position: relative;
+  }
+  .rad::before {
+    content: ""; position: absolute; top: 10px; left: 10px;
+    width: 26px; height: 26px; border: 2px solid var(--text);
+    border-right: none; border-bottom: none;
+    border-top-left-radius: inherit;
+  }
+
+  /* Elevation */
+  .elev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .elev {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    min-height: 90px;
+  }
+  .elev .n {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 28px; letter-spacing: -0.02em;
+  }
+  .elev .lbl {
+    font-family: var(--ff-mono); font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3);
+  }
+
+  /* Grid / breakpoints */
+  .grid-preview {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    background: var(--bg-elev);
+    position: relative;
+    box-shadow: var(--e-sticker);
+  }
+  .phone {
+    width: 240px; margin: 10px auto 4px;
+    border: 2px solid var(--text); border-radius: 22px;
+    padding: 10px;
+    background: var(--bg-sunk);
+    position: relative;
+  }
+  .phone .cols4 {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 6px;
+    height: 200px;
+  }
+  .phone .cols4 > div {
+    background: repeating-linear-gradient(135deg, rgba(212,255,58,0.5) 0 6px, rgba(212,255,58,0.2) 6px 12px);
+    border: 1px dashed rgba(10,14,18,0.3);
+  }
+  .phone-cap {
+    font-family: var(--ff-mono); font-size: 10px;
+    text-align: center; color: var(--text-2);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .motion { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .motion-card {
+    border: 1.5px solid var(--border); border-radius: var(--r-md);
+    padding: 12px 14px; background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+  }
+  .motion-card .n { font-family: var(--ff-display); font-weight: 900; font-size: 22px; }
+  .motion-card .lbl { font-family: var(--ff-mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .motion-card code { font-family: var(--ff-mono); font-size: 11px; color: var(--text-2); }
+
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">03 · Space</div>
+  <div class="ds-eyebrow">Espaçamento · Raios · Elevação · Motion</div>
+  <h1 class="ds-title">Sistema <em>de medidas</em></h1>
+  <p class="ds-subtitle">Base de 4px. Scale de 0 a 72px cobre desde ticks de cartão até margens de capa de PDF. Elevação discreta — sombra + borda de 2px preta deixa os cards com cara de figurinha no caderno.</p>
+
+  <div class="cols">
+    <div>
+      <div class="section-label">Escala de espaçamento</div>
+      <div class="sp-row"><span class="name">s-1</span><span class="token">--s-1</span><div class="bar" style="width:4px"></div><span class="px">4 px</span></div>
+      <div class="sp-row"><span class="name">s-2</span><span class="token">--s-2</span><div class="bar" style="width:8px"></div><span class="px">8 px</span></div>
+      <div class="sp-row"><span class="name">s-3</span><span class="token">--s-3</span><div class="bar" style="width:12px"></div><span class="px">12 px</span></div>
+      <div class="sp-row"><span class="name">s-4</span><span class="token">--s-4</span><div class="bar" style="width:16px"></div><span class="px">16 px</span></div>
+      <div class="sp-row"><span class="name">s-5</span><span class="token">--s-5</span><div class="bar" style="width:20px"></div><span class="px">20 px</span></div>
+      <div class="sp-row"><span class="name">s-6</span><span class="token">--s-6</span><div class="bar" style="width:24px"></div><span class="px">24 px</span></div>
+      <div class="sp-row"><span class="name">s-7</span><span class="token">--s-7</span><div class="bar" style="width:32px"></div><span class="px">32 px</span></div>
+      <div class="sp-row"><span class="name">s-8</span><span class="token">--s-8</span><div class="bar" style="width:40px"></div><span class="px">40 px</span></div>
+      <div class="sp-row"><span class="name">s-9</span><span class="token">--s-9</span><div class="bar" style="width:56px"></div><span class="px">56 px</span></div>
+      <div class="sp-row"><span class="name">s-10</span><span class="token">--s-10</span><div class="bar" style="width:72px"></div><span class="px">72 px</span></div>
+
+      <div class="section-label" style="margin-top:36px">Densidade · compacta vs espaçosa</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--e-sticker);">
+          <div style="background:var(--bg-sunk);padding:6px 10px;font-family:var(--ff-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-2);border-bottom:1.5px solid var(--border);">Compacto · 44px row</div>
+          <div style="padding:6px 0">
+            <div style="height:44px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-soft);font-family:var(--ff-mono);font-size:13px;">Viana<span>38,00</span></div>
+            <div style="height:44px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-soft);font-family:var(--ff-mono);font-size:13px;">Robinho<span>20,50</span></div>
+            <div style="height:44px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-family:var(--ff-mono);font-size:13px;">Mauro<span>18,00</span></div>
+          </div>
+        </div>
+        <div style="border:1.5px solid var(--border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--e-sticker);">
+          <div style="background:var(--bg-sunk);padding:6px 10px;font-family:var(--ff-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-2);border-bottom:1.5px solid var(--border);">Espaçoso · 64px row</div>
+          <div style="padding:6px 0">
+            <div style="height:64px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-soft);font-family:var(--ff-mono);font-size:14px;">Viana<span>38,00</span></div>
+            <div style="height:64px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;font-family:var(--ff-mono);font-size:14px;">Robinho<span>20,50</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Raios</div>
+      <div class="radii">
+        <div class="rad" style="border-radius:4px">xs · 4</div>
+        <div class="rad" style="border-radius:8px">sm · 8</div>
+        <div class="rad" style="border-radius:12px">md · 12</div>
+        <div class="rad" style="border-radius:16px">lg · 16</div>
+        <div class="rad" style="border-radius:22px">xl · 22</div>
+        <div class="rad" style="border-radius:28px">2xl · 28</div>
+        <div class="rad" style="border-radius:50%;aspect-ratio:1">pill</div>
+        <div class="rad" style="border-radius:0">sharp</div>
+      </div>
+
+      <div class="section-label" style="margin-top:28px">Elevação</div>
+      <div class="elev-grid">
+        <div class="elev" style="box-shadow:none"><span class="lbl">e-0 · flat</span><span class="n">0</span></div>
+        <div class="elev" style="box-shadow:var(--e-1)"><span class="lbl">e-1 · hair</span><span class="n">1</span></div>
+        <div class="elev" style="box-shadow:var(--e-2)"><span class="lbl">e-2 · lift</span><span class="n">2</span></div>
+        <div class="elev" style="box-shadow:var(--e-3)"><span class="lbl">e-3 · pop</span><span class="n">3</span></div>
+        <div class="elev" style="box-shadow:var(--e-4)"><span class="lbl">e-4 · float</span><span class="n">4</span></div>
+        <div class="elev" style="box-shadow:var(--e-sticker);border-width:2px"><span class="lbl">sticker</span><span class="n">★</span></div>
+      </div>
+
+      <div class="section-label" style="margin-top:28px">Grid mobile · 4 col</div>
+      <div class="grid-preview">
+        <div class="phone">
+          <div class="cols4"><div></div><div></div><div></div><div></div></div>
+        </div>
+        <div class="phone-cap">360 · gutter 8 · margin 16</div>
+      </div>
+
+      <div class="section-label" style="margin-top:28px">Motion</div>
+      <div class="motion">
+        <div class="motion-card">
+          <div class="lbl">dur-1 · tap</div>
+          <div class="n">120<span style="font-size:12px;color:var(--text-3)">ms</span></div>
+          <code>ease-out</code>
+        </div>
+        <div class="motion-card">
+          <div class="lbl">dur-2 · page</div>
+          <div class="n">200<span style="font-size:12px;color:var(--text-3)">ms</span></div>
+          <code>ease-out</code>
+        </div>
+        <div class="motion-card">
+          <div class="lbl">dur-3 · celebrate</div>
+          <div class="n">320<span style="font-size:12px;color:var(--text-3)">ms</span></div>
+          <code>spring</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · medidas</div>
+</main>
+</body>
+</html>

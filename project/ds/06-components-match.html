@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Componentes partida — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+  .section-label {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-2); margin: 28px 0 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content:""; width: 24px; height: 1.5px; background: var(--text); }
+  .section-label .count { font-family: var(--ff-mono); font-size:11px; color: var(--text-3); margin-left: auto; }
+
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(3,1fr); }
+
+  /* PLAYER ROW */
+  .p-row {
+    display: grid;
+    grid-template-columns: 28px 40px 1fr auto;
+    align-items: center; gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+  }
+  .p-row + .p-row { margin-top: 8px; }
+  .p-rank {
+    font-family: var(--ff-mono); font-weight: 700;
+    font-size: 13px; color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .p-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid var(--text);
+    display: grid; place-items: center;
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 14px; letter-spacing: -0.02em;
+    flex: 0 0 auto;
+  }
+  .p-main .name {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 16px; text-transform: uppercase; letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .p-main .sub {
+    font-family: var(--ff-mono); font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3);
+    margin-top: 2px;
+  }
+  .p-score {
+    font-family: var(--ff-mono); font-weight: 700;
+    font-size: 20px; font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .p-score small { display:block; font-size: 9px; color: var(--text-3); letter-spacing: 0.12em; text-transform: uppercase; text-align: right; }
+
+  .p-row.is-top1 { background: var(--racha-lime); }
+  .p-row.is-top1 .p-rank { color: var(--text); }
+
+  /* STAT TILE */
+  .s-tile {
+    border: 1.5px solid var(--border); border-radius: var(--r-lg);
+    background: var(--bg-elev); padding: 14px 16px;
+    box-shadow: var(--e-sticker);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .s-tile .lbl {
+    font-family: var(--ff-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2);
+  }
+  .s-tile .val {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 38px; line-height: 1; letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .s-tile .delta {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    color: var(--text-3);
+  }
+  .s-tile .delta.up { color: var(--success); }
+  .s-tile.is-accent { background: var(--racha-lime); }
+  .s-tile.is-ink { background: var(--text); color: var(--text-inv); }
+  .s-tile.is-ink .lbl, .s-tile.is-ink .delta { color: rgba(245,239,226,0.6); }
+
+  /* MATCH CARD — fixture */
+  .match {
+    border: 1.5px solid var(--border); border-radius: var(--r-lg);
+    background: var(--bg-elev); overflow: hidden;
+    box-shadow: var(--e-sticker);
+  }
+  .match__head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 14px; background: var(--bg-sunk);
+    border-bottom: 1.5px solid var(--border);
+    font-family: var(--ff-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2);
+  }
+  .match__body {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 12px;
+    padding: 16px 14px;
+  }
+  .match__side { display: flex; align-items: center; gap: 10px; }
+  .match__side.rev { flex-direction: row-reverse; text-align: right; }
+  .match__crest {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 15px; border: 1.5px solid var(--text);
+  }
+  .match__name {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 15px; text-transform: uppercase; letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .match__result {
+    font-family: var(--ff-mono); font-size: 10px;
+    color: var(--text-3); letter-spacing: 0.1em;
+  }
+  .match__score {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 32px; letter-spacing: -0.04em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    display: flex; gap: 6px; align-items: baseline;
+  }
+  .match__score span { color: var(--text-3); font-size: 16px; }
+  .match--live .match__head { background: var(--racha-coral); color: #fff; }
+  .match--fut .match__score { font-size: 22px; color: var(--text-3); }
+
+  /* TIMELINE */
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl::before {
+    content: ""; position: absolute; left: 14px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--border);
+  }
+  .tl li {
+    display: grid; grid-template-columns: 32px 44px 1fr;
+    gap: 10px; align-items: center;
+    padding: 8px 0;
+  }
+  .tl .dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--bg-elev); border: 2px solid var(--text);
+    display: grid; place-items: center; font-size: 14px;
+    position: relative; z-index: 1;
+    box-shadow: var(--e-sticker);
+  }
+  .tl .t {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    color: var(--text-3); text-align: right;
+  }
+  .tl .ev {
+    font-family: var(--ff-cond); font-size: 14px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .tl .ev b { font-weight: 800; }
+  .tl .ev em { font-style: normal; color: var(--text-3); font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.08em; }
+
+  /* RANKING TABLE */
+  .rk {
+    border: 1.5px solid var(--border); border-radius: var(--r-lg);
+    background: var(--bg-elev); overflow: hidden;
+    box-shadow: var(--e-sticker);
+  }
+  .rk table { width: 100%; border-collapse: collapse; }
+  .rk th, .rk td {
+    padding: 10px 12px; text-align: right;
+    font-family: var(--ff-mono); font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rk th {
+    background: var(--bg-sunk); font-weight: 700;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-2); border-bottom: 1.5px solid var(--border);
+  }
+  .rk th:first-child, .rk td:first-child { text-align: left; }
+  .rk td:nth-child(2) { text-align: left; font-family: var(--ff-cond); font-weight: 700; text-transform: uppercase; font-size: 13px; }
+  .rk tr + tr td { border-top: 1px dashed var(--border-soft); }
+  .rk tr:hover td { background: var(--bg-sunk); }
+  .rk td.hi { background: var(--racha-lime); font-weight: 700; }
+
+  /* SCOREBOARD MINI */
+  .scoreboard {
+    background: var(--text); color: var(--racha-sand);
+    border-radius: var(--r-xl); padding: 20px 22px;
+    position: relative;
+    box-shadow: var(--e-4);
+  }
+  .scoreboard::before {
+    content: "LIVE"; position: absolute; top: 12px; left: 16px;
+    font-family: var(--ff-mono); font-size: 9px; font-weight: 700;
+    letter-spacing: 0.3em; color: var(--racha-coral);
+  }
+  .scoreboard::after {
+    content: "27:14"; position: absolute; top: 12px; right: 16px;
+    font-family: var(--ff-mono); font-size: 9px;
+    letter-spacing: 0.2em; color: rgba(245,239,226,0.5);
+  }
+  .sb-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin-top: 10px; }
+  .sb-team { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .sb-team.rev { flex-direction: row-reverse; text-align: right; }
+  .sb-team > div:not(.sb-crest) { min-width: 0; }
+  .sb-crest {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--ff-display); font-weight: 900; font-size: 14px;
+    flex: 0 0 auto;
+  }
+  .sb-name { font-family: var(--ff-cond); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-score { font-family: var(--ff-display); font-weight: 900; font-size: 44px; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .sb-score span { color: rgba(245,239,226,0.35); font-size: 20px; }
+  .sb-dots { display: flex; gap: 6px; margin-top: 10px; justify-content: center; }
+  .sb-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(245,239,226,0.3); display: inline-block; }
+  .sb-dots i.on { background: var(--racha-lime); }
+
+  /* PDF EXPORT PREVIEW */
+  .pdf {
+    background: #fff; color: #0A0E12;
+    border: 1.5px solid var(--border); border-radius: 2px;
+    padding: 20px 22px 24px;
+    box-shadow: var(--e-4);
+    position: relative;
+    aspect-ratio: 1 / 1.25;
+    overflow: hidden;
+  }
+  .pdf::before {
+    content: "A4 · 16.ABR.26 · RACHA #03";
+    position: absolute; bottom: 8px; right: 12px;
+    font-family: var(--ff-mono); font-size: 8px;
+    color: #999; letter-spacing: 0.1em;
+  }
+  .pdf h2 {
+    margin: 0; font-family: var(--ff-display); font-weight: 900;
+    font-size: 28px; letter-spacing: -0.03em;
+  }
+  .pdf .eyebrow {
+    font-family: var(--ff-mono); font-size: 9px;
+    letter-spacing: 0.2em; text-transform: uppercase; color: #555;
+  }
+  .pdf .hr { height: 2px; background: #0A0E12; margin: 10px 0 12px; }
+  .pdf .row {
+    display: flex; justify-content: space-between;
+    font-family: var(--ff-mono); font-size: 10px; padding: 3px 0;
+    border-bottom: 1px dotted #999;
+  }
+  .pdf .row strong { font-family: var(--ff-cond); text-transform: uppercase; font-size: 11px; }
+
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">06 · Components / match</div>
+  <div class="ds-eyebrow">Placar · Lista de jogador · Timeline · Ranking · PDF</div>
+  <h1 class="ds-title">Peças <em>da ficha</em></h1>
+  <p class="ds-subtitle">Componentes que sustentam as 5 telas: captura durante o jogo, ficha da rodada, ranking da Copa, artilheiros/garçons/desarmadores e o PDF que sai no fim do racha.</p>
+
+  <div class="section-label">Scoreboard ao vivo <span class="count">usado durante captura</span></div>
+  <div class="scoreboard">
+    <div class="sb-grid">
+      <div class="sb-team">
+        <div class="sb-crest" style="background:#F4C430;color:#0A0E12">JU</div>
+        <div>
+          <div class="sb-name">Jumentus</div>
+          <div style="font-family:var(--ff-mono);font-size:10px;color:rgba(245,239,226,0.5);letter-spacing:0.1em;text-transform:uppercase;">Viana 2 · Robinho 1</div>
+        </div>
+      </div>
+      <div class="sb-score">2 <span>×</span> 1</div>
+      <div class="sb-team rev">
+        <div class="sb-crest" style="background:#1B4D8C;color:#fff">HP</div>
+        <div>
+          <div class="sb-name">Horriver P.</div>
+          <div style="font-family:var(--ff-mono);font-size:10px;color:rgba(245,239,226,0.5);letter-spacing:0.1em;text-transform:uppercase;">Bibo 1</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-dots">
+      <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:24px">
+    <!-- Stat tiles -->
+    <div>
+      <div class="section-label">Stat tiles <span class="count">home / resumo</span></div>
+      <div class="grid grid-3" style="gap:10px">
+        <div class="s-tile is-ink">
+          <span class="lbl">Gols · Rodada</span>
+          <span class="val">11</span>
+          <span class="delta up">+3 vs R02</span>
+        </div>
+        <div class="s-tile is-accent">
+          <span class="lbl">Putas</span>
+          <span class="val">4</span>
+          <span class="delta">2× Viana</span>
+        </div>
+        <div class="s-tile">
+          <span class="lbl">Frangos</span>
+          <span class="val">2</span>
+          <span class="delta">Bibo · DG</span>
+        </div>
+        <div class="s-tile">
+          <span class="lbl">Assist.</span>
+          <span class="val">8</span>
+          <span class="delta up">+1 vs R02</span>
+        </div>
+        <div class="s-tile">
+          <span class="lbl">Desarmes</span>
+          <span class="val">14</span>
+          <span class="delta">reais</span>
+        </div>
+        <div class="s-tile">
+          <span class="lbl">Cartões</span>
+          <span class="val">3<span style="font-size:18px;color:var(--text-3)">·0</span></span>
+          <span class="delta">CA · CV</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div>
+      <div class="section-label">Timeline da partida <span class="count">lances</span></div>
+      <div style="border:1.5px solid var(--border);border-radius:var(--r-lg);background:var(--bg-elev);padding:14px 18px;box-shadow:var(--e-sticker)">
+        <ul class="tl">
+          <li><div class="t">03'</div><div class="dot" title="gol">⚽</div><div class="ev"><b>Viana</b> marca de cobertura <em>JU · 1–0</em></div></li>
+          <li><div class="t">11'</div><div class="dot" title="puta">🎩</div><div class="ev"><b>Viana</b> dá chapéu no Bibo <em>puta</em></div></li>
+          <li><div class="t">18'</div><div class="dot" style="background:#FFB020" title="CA">!</div><div class="ev"><b>Monteiro</b> amarelo <em>reclamação</em></div></li>
+          <li><div class="t">23'</div><div class="dot" title="ass">➟</div><div class="ev"><b>Mauro</b> assistência pra Robinho <em>1-toque</em></div></li>
+          <li><div class="t">27'</div><div class="dot" title="gol">⚽</div><div class="ev"><b>Robinho</b> empurra <em>JU · 2–0</em></div></li>
+          <li><div class="t">41'</div><div class="dot" title="gol-sofrido" style="background:#FF5B3A;color:#fff">⚽</div><div class="ev"><b>Bibo</b> desconta <em>2–1</em></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXTURES -->
+  <div class="section-label" style="margin-top:12px">Cards de partida <span class="count">ao vivo · encerrada · futura</span></div>
+  <div class="grid grid-3">
+    <div class="match match--live">
+      <div class="match__head"><span>ao vivo · 2º tempo · 27:14</span><span>R03 · Jogo 1</span></div>
+      <div class="match__body">
+        <div class="match__side">
+          <div class="match__crest" style="background:#F4C430">JU</div>
+          <div>
+            <div class="match__name">Jumentus</div>
+            <div class="match__result">Viana · Robinho</div>
+          </div>
+        </div>
+        <div class="match__score">2<span>×</span>1</div>
+        <div class="match__side rev">
+          <div class="match__crest" style="background:#1B4D8C;color:#fff">HP</div>
+          <div>
+            <div class="match__name">Horriver P.</div>
+            <div class="match__result">Bibo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="match__head"><span>encerrada · R03 · jogo 2</span><span>15.abr</span></div>
+      <div class="match__body">
+        <div class="match__side">
+          <div class="match__crest" style="background:#E63946;color:#fff">RM</div>
+          <div>
+            <div class="match__name">Real Matismo</div>
+            <div class="match__result">—</div>
+          </div>
+        </div>
+        <div class="match__score">0<span>×</span>3</div>
+        <div class="match__side rev">
+          <div class="match__crest" style="background:#F4C430">JU</div>
+          <div>
+            <div class="match__name">Jumentus</div>
+            <div class="match__result">Viana 2 · Mauro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="match match--fut">
+      <div class="match__head"><span>próxima · R04</span><span>23.abr · 20h</span></div>
+      <div class="match__body">
+        <div class="match__side">
+          <div class="match__crest" style="background:#E63946;color:#fff">RM</div>
+          <div>
+            <div class="match__name">Real Matismo</div>
+            <div class="match__result">a confirmar</div>
+          </div>
+        </div>
+        <div class="match__score">—<span>×</span>—</div>
+        <div class="match__side rev">
+          <div class="match__crest" style="background:#1B4D8C;color:#fff">HP</div>
+          <div>
+            <div class="match__name">Horriver P.</div>
+            <div class="match__result">a confirmar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYER ROWS + RANKING -->
+  <div class="grid grid-2" style="margin-top:24px">
+    <div>
+      <div class="section-label">Player rows <span class="count">artilharia · top3</span></div>
+      <div>
+        <div class="p-row is-top1">
+          <div class="p-rank">01</div>
+          <div class="p-avatar" style="background:#F4C430">VI</div>
+          <div class="p-main">
+            <div class="name">Viana</div>
+            <div class="sub">Jumentus · cam 17 · 3G 2A 1P</div>
+          </div>
+          <div class="p-score">31,25<small>pts</small></div>
+        </div>
+        <div class="p-row">
+          <div class="p-rank">02</div>
+          <div class="p-avatar" style="background:#E63946;color:#fff">RB</div>
+          <div class="p-main">
+            <div class="name">Robinho</div>
+            <div class="sub">Real Matismo · cam 10 · 2G 1A</div>
+          </div>
+          <div class="p-score">20,50<small>pts</small></div>
+        </div>
+        <div class="p-row">
+          <div class="p-rank">03</div>
+          <div class="p-avatar" style="background:#1B4D8C;color:#fff">EV</div>
+          <div class="p-main">
+            <div class="name">Everton</div>
+            <div class="sub">Horriver Plate · cam 9 · 1G 3A</div>
+          </div>
+          <div class="p-score">20,50<small>pts</small></div>
+        </div>
+        <div class="p-row">
+          <div class="p-rank">04</div>
+          <div class="p-avatar" style="background:#F4C430">MA</div>
+          <div class="p-main">
+            <div class="name">Mauro</div>
+            <div class="sub">Jumentus · cam 20 · 0G 4A 0P</div>
+          </div>
+          <div class="p-score">18,00<small>pts</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Ranking Copa <span class="count">tabela completa</span></div>
+      <div class="rk">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Jogador</th><th>S1</th><th>S2</th><th>S3</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Robinho</td><td>35,00</td><td>26,25</td><td>20,50</td><td class="hi">81,75</td></tr>
+            <tr><td>2</td><td>Viana</td><td>19,50</td><td>24,50</td><td>31,25</td><td class="hi">75,25</td></tr>
+            <tr><td>3</td><td>Araujo</td><td>17,25</td><td>20,75</td><td>11,50</td><td>49,50</td></tr>
+            <tr><td>4</td><td>Mauro</td><td>17,00</td><td>12,25</td><td>18,00</td><td>47,25</td></tr>
+            <tr><td>5</td><td>Monteiro</td><td>17,50</td><td>16,50</td><td>11,75</td><td>45,75</td></tr>
+            <tr><td>6</td><td>Everton</td><td>12,00</td><td>9,50</td><td>20,50</td><td>42,00</td></tr>
+            <tr><td>7</td><td>Romero</td><td>13,50</td><td>13,75</td><td>13,00</td><td>40,25</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF -->
+  <div class="section-label" style="margin-top:24px">Export PDF · ficha do racha <span class="count">saída final</span></div>
+  <div class="grid grid-3">
+    <div class="pdf">
+      <div class="eyebrow">Areias do Polo · temporada 2026</div>
+      <h2>Ficha · Racha 03</h2>
+      <div class="hr"></div>
+      <div class="row"><strong>Jumentus</strong><span>2</span></div>
+      <div class="row"><strong>Horriver Plate</strong><span>1</span></div>
+      <div class="row"><strong>Real Matismo</strong><span>0 × 3 · JU</span></div>
+      <div class="row" style="margin-top:10px;border:none;"><strong style="font-size:9px">Top pontuador</strong><span>Viana · 31,25</span></div>
+      <div class="row"><strong style="font-size:9px">Garçom</strong><span>Mauro · 4 ass.</span></div>
+      <div class="row"><strong style="font-size:9px">Frango</strong><span>Bibo · DG</span></div>
+    </div>
+    <div class="pdf">
+      <div class="eyebrow">Areias do Polo · temporada 2026</div>
+      <h2>Ranking · Copa</h2>
+      <div class="hr"></div>
+      <div class="row"><strong>1 · Robinho</strong><span>81,75</span></div>
+      <div class="row"><strong>2 · Viana</strong><span>75,25</span></div>
+      <div class="row"><strong>3 · Araujo</strong><span>49,50</span></div>
+      <div class="row"><strong>4 · Mauro</strong><span>47,25</span></div>
+      <div class="row"><strong>5 · Monteiro</strong><span>45,75</span></div>
+      <div class="row"><strong>6 · Everton</strong><span>42,00</span></div>
+    </div>
+    <div class="pdf">
+      <div class="eyebrow">Areias do Polo · temporada 2026</div>
+      <h2>Ano · G/A/D</h2>
+      <div class="hr"></div>
+      <div class="row" style="font-size:9px;border-bottom:2px solid #0A0E12"><strong>NOME</strong><span>G · A · D</span></div>
+      <div class="row"><strong>Araujo</strong><span>43 · 25 · 25</span></div>
+      <div class="row"><strong>Kane</strong><span>42 · 22 · 11</span></div>
+      <div class="row"><strong>Robinho</strong><span>25 · 20 · 7</span></div>
+      <div class="row"><strong>Antonio</strong><span>19 · 15 · 19</span></div>
+      <div class="row"><strong>Viana</strong><span>17 · 13 · 24</span></div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · componentes partida</div>
+</main>
+</body>
+</html>

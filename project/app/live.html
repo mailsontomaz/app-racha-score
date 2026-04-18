@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Ao vivo — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ds/tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  .player-select {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .player-select__label {
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .player-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip-player {
+    font-family: var(--ff-cond);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    transition: background var(--dur-1) var(--ease-out);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .chip-player span {
+    font-family: var(--ff-mono);
+    font-size: 9px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+  }
+  .chip-player.is-on { background: var(--racha-lime); border-color: var(--racha-ink); }
+  .chip-player.is-on span { color: var(--racha-ink); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="app-header__left">
+      <div class="app-header__title">Ao <em>vivo</em></div>
+      <div class="app-header__sub">Rod. 03 · Jogo 2 de 2</div>
+    </div>
+    <div class="app-header__actions">
+      <button class="app-header__btn" aria-label="Desfazer último evento">
+        <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="app-main">
+
+    <!-- Scoreboard ao vivo -->
+    <div class="scoreboard">
+      <div class="scoreboard__head">
+        <div class="scoreboard__live"><i></i> Live</div>
+        <div class="scoreboard__timer">3º · 18′</div>
+      </div>
+      <div class="scoreboard__body">
+        <div class="scoreboard__team">
+          <div class="scoreboard__crest" style="background:#E63946;color:#fff">RM</div>
+          <div>
+            <div class="scoreboard__team-name">Real Matismo</div>
+          </div>
+        </div>
+        <div class="scoreboard__score">0 <span>×</span> 2</div>
+        <div class="scoreboard__team rev">
+          <div class="scoreboard__crest" style="background:#F4C430;color:#0A0E12">JU</div>
+          <div>
+            <div class="scoreboard__team-name">Jumentus</div>
+          </div>
+        </div>
+      </div>
+      <div class="scoreboard__periods">
+        <div class="scoreboard__dot on"></div>
+        <div class="scoreboard__dot on"></div>
+        <div class="scoreboard__dot on"></div>
+        <div class="scoreboard__dot"></div>
+        <div class="scoreboard__dot"></div>
+      </div>
+    </div>
+
+    <!-- Seleção de jogador -->
+    <div class="player-select">
+      <div class="player-select__label">Selecionar jogador</div>
+      <div class="player-chips">
+        <div class="chip-player is-on">Viana <span>JU</span></div>
+        <div class="chip-player">Robinho <span>JU</span></div>
+        <div class="chip-player">Jander <span>JU</span></div>
+        <div class="chip-player">Araujo <span>RM</span></div>
+        <div class="chip-player">Bibo <span>HP</span></div>
+        <div class="chip-player">Mauro <span>RM</span></div>
+      </div>
+    </div>
+
+    <!-- Botões de evento -->
+    <div class="sec-label">Registrar evento</div>
+    <div class="event-grid">
+      <button class="event-btn is-primary">
+        <div class="event-btn__icon">⚽</div>
+        <div class="event-btn__label">+ Gol</div>
+      </button>
+      <button class="event-btn">
+        <div class="event-btn__icon">🎯</div>
+        <div class="event-btn__label">+ Assist.</div>
+      </button>
+      <button class="event-btn">
+        <div class="event-btn__icon">🎩</div>
+        <div class="event-btn__label">+ Puta</div>
+      </button>
+      <button class="event-btn is-danger">
+        <div class="event-btn__icon">🍗</div>
+        <div class="event-btn__label">+ Frango</div>
+      </button>
+      <button class="event-btn">
+        <div class="event-btn__icon">🛡️</div>
+        <div class="event-btn__label">+ Desarm.</div>
+      </button>
+      <button class="event-btn">
+        <div class="event-btn__icon">😤</div>
+        <div class="event-btn__label">+ SIT</div>
+      </button>
+    </div>
+
+    <!-- Timeline dos eventos -->
+    <div class="sec-label">Últimos eventos</div>
+    <ul class="tl">
+      <li class="tl-item">
+        <div class="tl-item__time">18′</div>
+        <div class="tl-item__dot">⚽</div>
+        <div class="tl-item__event">
+          Viana
+          <em>gol · JU · 2–0</em>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-item__time">14′</div>
+        <div class="tl-item__dot">🎯</div>
+        <div class="tl-item__event">
+          Robinho
+          <em>assistência p/ Viana</em>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-item__time">09′</div>
+        <div class="tl-item__dot">⚽</div>
+        <div class="tl-item__event">
+          Jander
+          <em>gol · JU · 1–0</em>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-item__time">06′</div>
+        <div class="tl-item__dot">🎩</div>
+        <div class="tl-item__event">
+          Viana
+          <em>puta em Mauro · chapéu</em>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-item__time">02′</div>
+        <div class="tl-item__dot">😤</div>
+        <div class="tl-item__event">
+          Araujo
+          <em>SIT desperdiçada</em>
+        </div>
+      </li>
+    </ul>
+
+  </main>
+
+  <!-- Bottom nav -->
+  <nav class="app-nav">
+    <a href="home.html" class="nav-tab">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+    <a href="live.html" class="nav-tab is-active nav-tab--live-dot">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      Ao vivo
+    </a>
+    <a href="ranking.html" class="nav-tab">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Ranking
+    </a>
+    <a href="export.html" class="nav-tab">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Exportar
+    </a>
+  </nav>
+
+</div>
+</body>
+</html>

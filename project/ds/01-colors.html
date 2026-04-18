@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Cores — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+  .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .swatch {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+  }
+  .swatch__chip {
+    height: 120px; display: flex; align-items: flex-end; padding: 12px;
+    font-family: var(--ff-mono); font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .swatch__chip .tag {
+    background: rgba(255,255,255,0.85); color: #0A0E12;
+    padding: 3px 7px; border-radius: 4px;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .swatch__chip.on-light .tag { background: rgba(10,14,18,0.08); }
+  .swatch__meta {
+    padding: 10px 12px 12px;
+    border-top: 1.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 8px;
+    background: var(--bg-elev);
+  }
+  .swatch__name {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 14px; text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .swatch__hex {
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-2);
+  }
+  .section-label {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-2);
+    margin: 32px 0 14px;
+  }
+  .section-label::before {
+    content: "";
+    width: 24px; height: 1.5px; background: var(--text);
+  }
+  .section-label .count {
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); margin-left: auto;
+  }
+
+  /* Team triples */
+  .team-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .team-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: var(--e-sticker);
+  }
+  .team-crest {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 22px; letter-spacing: -0.02em;
+    border: 2px solid var(--border);
+  }
+  .team-card__name {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 15px; text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .team-card__hex {
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-2); margin-top: 2px;
+  }
+
+  /* Usage rails */
+  .usage {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    margin-top: 16px;
+  }
+  .usage-card {
+    border: 1.5px solid var(--border); border-radius: var(--r-lg);
+    background: var(--bg-elev); padding: 16px;
+    box-shadow: var(--e-sticker);
+  }
+  .usage-card h4 {
+    margin: 0 0 8px; font-family: var(--ff-cond);
+    text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em;
+    color: var(--text-2);
+  }
+  .usage-bar {
+    display: flex; height: 14px; border-radius: var(--r-xs);
+    overflow: hidden; border: 1.5px solid var(--border);
+  }
+  .usage-bar span { display: block; height: 100%; }
+
+  .legend {
+    margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;
+    font-family: var(--ff-mono); font-size: 10.5px; color: var(--text-2);
+  }
+  .legend i {
+    display: inline-block; width: 10px; height: 10px;
+    border: 1.5px solid var(--border); margin-right: 5px;
+    vertical-align: -1px; border-radius: 2px;
+  }
+
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">01 · Colors</div>
+  <div class="ds-eyebrow">Fundação visual · Paleta</div>
+  <h1 class="ds-title">Cores <em>da várzea</em></h1>
+  <p class="ds-subtitle">Paleta inspirada em caderneta, apito e grama. Areia e tinta como base — um verde-lima elétrico como sotaque único, cores dos três times herdadas do campo.</p>
+
+  <!-- BRAND -->
+  <div class="section-label">Brand <span class="count">4 tokens</span></div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch__chip on-light" style="background:#F2E7D3"><span class="tag">Base</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Sand</span><span class="swatch__hex">#F2E7D3</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#0A0E12;color:#fff"><span class="tag" style="background:#fff;color:#0A0E12">Ink</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Ink</span><span class="swatch__hex">#0A0E12</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip on-light" style="background:#D4FF3A"><span class="tag">Accent</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Lime</span><span class="swatch__hex">#D4FF3A</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#FF5B3A;color:#fff"><span class="tag" style="background:#fff;color:#0A0E12">Live</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Coral</span><span class="swatch__hex">#FF5B3A</span></div>
+    </div>
+  </div>
+
+  <!-- TEAMS -->
+  <div class="section-label">Equipes <span class="count">3 times · rodada 03</span></div>
+  <div class="team-row">
+    <div class="team-card" style="background:#F4C430">
+      <div class="team-crest" style="background:#0A0E12;color:#F4C430">JU</div>
+      <div>
+        <div class="team-card__name">Jumentus</div>
+        <div class="team-card__hex">#F4C430 · ink on gold</div>
+      </div>
+    </div>
+    <div class="team-card" style="background:#E63946;color:#fff">
+      <div class="team-crest" style="background:#fff;color:#E63946">RM</div>
+      <div>
+        <div class="team-card__name">Real Matismo</div>
+        <div class="team-card__hex" style="color:rgba(255,255,255,0.8)">#E63946 · white on red</div>
+      </div>
+    </div>
+    <div class="team-card" style="background:#1B4D8C;color:#fff">
+      <div class="team-crest" style="background:#fff;color:#1B4D8C">HP</div>
+      <div>
+        <div class="team-card__name">Horriver Plate</div>
+        <div class="team-card__hex" style="color:rgba(255,255,255,0.8)">#1B4D8C · white on blue</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURFACE -->
+  <div class="section-label">Superfícies <span class="count">light</span></div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch__chip on-light" style="background:#F5EFE2"><span class="tag">bg</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Background</span><span class="swatch__hex">#F5EFE2</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip on-light" style="background:#FFFFFF"><span class="tag">bg-elev</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Elevated</span><span class="swatch__hex">#FFFFFF</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip on-light" style="background:#ECE4D2"><span class="tag">bg-sunk</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Sunken</span><span class="swatch__hex">#ECE4D2</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#161C22;color:#fff"><span class="tag" style="background:#fff;color:#0A0E12">ink-2</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Ink&nbsp;Soft</span><span class="swatch__hex">#161C22</span></div>
+    </div>
+  </div>
+
+  <!-- SEMANTIC -->
+  <div class="section-label">Semântica <span class="count">status + info</span></div>
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#19C37D;color:#042017"><span class="tag">OK</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Success</span><span class="swatch__hex">#19C37D</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#FFB020"><span class="tag">Cartão</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Warn</span><span class="swatch__hex">#FFB020</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#FF5B3A;color:#fff"><span class="tag" style="background:#fff;color:#0A0E12">Cartão Vermelho</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Danger</span><span class="swatch__hex">#FF5B3A</span></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#2DB8FF;color:#072536"><span class="tag">Info</span></div>
+      <div class="swatch__meta"><span class="swatch__name">Sky</span><span class="swatch__hex">#2DB8FF</span></div>
+    </div>
+  </div>
+
+  <!-- USAGE -->
+  <div class="usage">
+    <div class="usage-card">
+      <h4>Tela de captura · distribuição</h4>
+      <div class="usage-bar">
+        <span style="background:#F5EFE2;width:55%"></span>
+        <span style="background:#FFFFFF;width:25%"></span>
+        <span style="background:#0A0E12;width:12%"></span>
+        <span style="background:#D4FF3A;width:5%"></span>
+        <span style="background:#FF5B3A;width:3%"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#F5EFE2"></i>bg 55%</span>
+        <span><i style="background:#FFFFFF"></i>elev 25%</span>
+        <span><i style="background:#0A0E12"></i>ink 12%</span>
+        <span><i style="background:#D4FF3A"></i>accent 5%</span>
+        <span><i style="background:#FF5B3A"></i>live 3%</span>
+      </div>
+    </div>
+    <div class="usage-card">
+      <h4>Placar ao vivo · distribuição</h4>
+      <div class="usage-bar">
+        <span style="background:#0A0E12;width:60%"></span>
+        <span style="background:#F4C430;width:15%"></span>
+        <span style="background:#1B4D8C;width:15%"></span>
+        <span style="background:#D4FF3A;width:7%"></span>
+        <span style="background:#FF5B3A;width:3%"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#0A0E12"></i>ink 60%</span>
+        <span><i style="background:#F4C430"></i>team A</span>
+        <span><i style="background:#1B4D8C"></i>team B</span>
+        <span><i style="background:#D4FF3A"></i>accent</span>
+        <span><i style="background:#FF5B3A"></i>live</span>
+      </div>
+    </div>
+    <div class="usage-card">
+      <h4>Export PDF · impressão</h4>
+      <div class="usage-bar">
+        <span style="background:#FFFFFF;width:75%"></span>
+        <span style="background:#0A0E12;width:20%"></span>
+        <span style="background:#F2E7D3;width:5%"></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#FFFFFF"></i>paper 75%</span>
+        <span><i style="background:#0A0E12"></i>ink 20%</span>
+        <span><i style="background:#F2E7D3"></i>sand 5%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · cores</div>
+</main>
+</body>
+</html>

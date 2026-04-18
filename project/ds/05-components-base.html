@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Componentes base — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+  .section-label {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-2); margin: 28px 0 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content:""; width: 24px; height: 1.5px; background: var(--text); }
+  .section-label .count { font-family: var(--ff-mono); font-size:11px; color: var(--text-3); margin-left: auto; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .block {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--bg-elev);
+    padding: 20px 22px;
+    box-shadow: var(--e-sticker);
+    margin-bottom: 14px;
+  }
+  .block h4 {
+    margin: 0 0 14px; font-family: var(--ff-cond);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    font-size: 12px; color: var(--text-2);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .block h4 code { font-family: var(--ff-mono); color: var(--text-3); font-size: 10px; }
+
+  /* BUTTONS */
+  .btn {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 12px 20px; border-radius: var(--r-pill);
+    border: 2px solid var(--text);
+    background: var(--racha-lime); color: var(--text);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 3px 0 0 var(--text);
+    transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+  }
+  .btn:hover { transform: translateY(1px); box-shadow: 0 2px 0 0 var(--text); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 0 0 0 var(--text); }
+  .btn--primary-dark { background: var(--text); color: var(--racha-lime); }
+  .btn--ghost { background: transparent; box-shadow: none; }
+  .btn--coral { background: var(--racha-coral); color: #fff; }
+  .btn--sm { font-size: 12px; padding: 8px 14px; }
+  .btn--lg { font-size: 17px; padding: 16px 28px; }
+  .btn--icon { padding: 12px; width: 44px; height: 44px; justify-content: center; }
+  .btn--block { width: 100%; justify-content: center; }
+
+  /* CHIPS */
+  .chip {
+    font-family: var(--ff-mono); font-weight: 700;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--bg);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); display: inline-block; }
+  .chip--on { background: var(--racha-lime); }
+  .chip--ink { background: var(--text); color: var(--text-inv); border-color: var(--text); }
+  .chip--live { background: var(--racha-coral); color: #fff; border-color: var(--racha-coral); }
+  .chip--live i { background: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+
+  /* INPUTS */
+  .input-wrap { display: grid; gap: 6px; width: 280px; }
+  .input-wrap label {
+    font-family: var(--ff-mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2);
+  }
+  .input {
+    font-family: var(--ff-display); font-size: 16px; font-weight: 500;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .input:focus { box-shadow: 0 0 0 3px var(--racha-lime); }
+  .input--num {
+    font-family: var(--ff-mono); font-weight: 700; font-size: 20px;
+    text-align: center; width: 72px;
+  }
+
+  /* STEPPER */
+  .stepper {
+    display: inline-flex; align-items: stretch;
+    border: 1.5px solid var(--border); border-radius: var(--r-pill);
+    background: var(--bg-elev); overflow: hidden;
+    box-shadow: var(--e-sticker);
+  }
+  .stepper button {
+    background: transparent; border: 0; padding: 0 18px;
+    font-family: var(--ff-display); font-weight: 900; font-size: 22px;
+    color: var(--text); cursor: pointer;
+  }
+  .stepper button:hover { background: var(--bg-sunk); }
+  .stepper span {
+    min-width: 56px; padding: 10px 4px;
+    font-family: var(--ff-mono); font-weight: 700; font-size: 20px;
+    text-align: center;
+    border-left: 1.5px solid var(--border);
+    border-right: 1.5px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* SEGMENTED */
+  .seg {
+    display: inline-flex;
+    border: 1.5px solid var(--border); border-radius: var(--r-pill);
+    background: var(--bg); overflow: hidden; padding: 3px;
+  }
+  .seg button {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 7px 14px; border: 0; background: transparent;
+    color: var(--text-2); cursor: pointer; border-radius: 999px;
+  }
+  .seg button.is-on { background: var(--text); color: var(--racha-lime); }
+
+  /* TOGGLE */
+  .toggle { display: inline-flex; align-items: center; gap: 10px; }
+  .toggle .tr {
+    width: 44px; height: 26px; background: var(--bg-sunk);
+    border: 1.5px solid var(--border); border-radius: 999px;
+    position: relative; cursor: pointer;
+  }
+  .toggle .tr::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--bg-elev); border: 1.5px solid var(--border);
+    transition: left var(--dur-2) var(--ease-out);
+  }
+  .toggle.is-on .tr { background: var(--racha-lime); }
+  .toggle.is-on .tr::after { left: 22px; }
+  .toggle label { font-family: var(--ff-cond); text-transform: uppercase; font-size: 13px; letter-spacing: 0.06em; }
+
+  /* CHECKBOX/RADIO */
+  .check {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border); border-radius: 5px;
+    background: var(--bg-elev); display: inline-grid; place-items: center;
+    box-shadow: var(--e-sticker);
+  }
+  .check.is-on { background: var(--racha-lime); }
+  .check.is-on::after { content: "✓"; font-family: var(--ff-display); font-weight: 900; font-size: 14px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">05 · Components / base</div>
+  <div class="ds-eyebrow">Botões · Entradas · Chips · Controles</div>
+  <h1 class="ds-title">Peças <em>de controle</em></h1>
+  <p class="ds-subtitle">Átomos que o organizador toca dezenas de vezes por racha. Hit-targets ≥ 44px, bordas de 1.5–2px pretas, sombra "figurinha" para feedback de toque. Tudo com vírgula decimal e font tabular.</p>
+
+  <div class="grid-2">
+    <!-- BUTTONS -->
+    <div class="block">
+      <h4>Botões <code>.btn</code></h4>
+      <div class="row">
+        <button class="btn">Fechar racha</button>
+        <button class="btn btn--primary-dark">Exportar PDF</button>
+        <button class="btn btn--coral">Encerrar jogo</button>
+        <button class="btn btn--ghost">Desfazer</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn--sm">+ Gol</button>
+        <button class="btn btn--sm btn--primary-dark">+ Ass.</button>
+        <button class="btn btn--sm btn--ghost">+ Puta</button>
+        <button class="btn btn--icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button class="btn btn--icon btn--primary-dark"><svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn--block btn--lg">Começar rodada 04</button>
+      </div>
+    </div>
+
+    <!-- CHIPS -->
+    <div class="block">
+      <h4>Chips & status <code>.chip</code></h4>
+      <div class="row">
+        <span class="chip"><i></i>Em campo</span>
+        <span class="chip chip--on"><i style="background:#0A0E12"></i>Titular</span>
+        <span class="chip chip--ink"><i style="background:#D4FF3A"></i>Gol marcado</span>
+        <span class="chip chip--live"><i></i>ao vivo</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span class="chip">JU</span>
+        <span class="chip" style="background:#F4C430">JU · 2</span>
+        <span class="chip" style="background:#E63946;color:#fff;border-color:#E63946">RM · 0</span>
+        <span class="chip" style="background:#1B4D8C;color:#fff;border-color:#1B4D8C">HP · 1</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span class="chip" style="background:#FFB020">🟨 CA</span>
+        <span class="chip" style="background:#FF5B3A;color:#fff;border-color:#FF5B3A">🟥 CV</span>
+        <span class="chip">PUTA · 2</span>
+        <span class="chip">FRANGO · 1</span>
+      </div>
+    </div>
+
+    <!-- INPUTS -->
+    <div class="block">
+      <h4>Campos <code>.input</code></h4>
+      <div class="row" style="align-items:flex-end;gap:16px">
+        <div class="input-wrap">
+          <label>Nome do jogador</label>
+          <input class="input" placeholder="Ex: Viana" value="Viana"/>
+        </div>
+        <div class="input-wrap" style="width:auto">
+          <label>Camisa</label>
+          <input class="input input--num" value="17"/>
+        </div>
+      </div>
+      <div class="row" style="align-items:flex-end;gap:16px;margin-top:14px">
+        <div class="input-wrap" style="width:180px">
+          <label>Pontuação</label>
+          <input class="input input--num" style="width:100%;text-align:left" value="31,25"/>
+        </div>
+        <div class="input-wrap" style="width:140px">
+          <label>Rodada</label>
+          <div class="seg">
+            <button>01</button><button>02</button><button class="is-on">03</button><button>04</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEPPERS -->
+    <div class="block">
+      <h4>Steppers <code>.stepper</code></h4>
+      <div class="row" style="gap:16px">
+        <div>
+          <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-2);margin-bottom:6px">Gols</div>
+          <div class="stepper"><button>−</button><span>3</span><button>+</button></div>
+        </div>
+        <div>
+          <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-2);margin-bottom:6px">Assist.</div>
+          <div class="stepper"><button>−</button><span>2</span><button>+</button></div>
+        </div>
+        <div>
+          <div style="font-family:var(--ff-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-2);margin-bottom:6px">Puta</div>
+          <div class="stepper"><button>−</button><span>1</span><button>+</button></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px;gap:16px">
+        <div class="toggle is-on"><span class="tr"></span><label>Real (não fake)</label></div>
+        <div class="toggle"><span class="tr"></span><label>Modo Copa</label></div>
+      </div>
+      <div class="row" style="margin-top:16px;gap:16px;align-items:center">
+        <span class="check is-on"></span><label style="font-family:var(--ff-cond);text-transform:uppercase;font-size:13px;letter-spacing:0.06em">Incluir suplentes</label>
+        <span class="check"></span><label style="font-family:var(--ff-cond);text-transform:uppercase;font-size:13px;letter-spacing:0.06em">Cronômetro manual</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · componentes base</div>
+</main>
+</body>
+</html>

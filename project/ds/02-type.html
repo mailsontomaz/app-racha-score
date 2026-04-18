@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tipografia — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 24px 28px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+  .type-grid:last-of-type { border-bottom: none; }
+  .type-grid .meta {
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.08em; text-transform: uppercase;
+    line-height: 1.4;
+    padding-top: 10px;
+  }
+  .type-grid .meta strong {
+    display: block; color: var(--text);
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.06em; margin-bottom: 4px;
+  }
+
+  .t-display-xl {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 84px; line-height: 0.9; letter-spacing: -0.03em;
+  }
+  .t-display-l {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 56px; line-height: 0.95; letter-spacing: -0.02em;
+  }
+  .t-display-m {
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: 36px; line-height: 1; letter-spacing: -0.015em;
+  }
+  .t-heading {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 22px; line-height: 1.1; letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .t-subheading {
+    font-family: var(--ff-cond); font-weight: 600;
+    font-size: 14px; line-height: 1.2; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-2);
+  }
+  .t-body { font-family: var(--ff-display); font-size: 16px; line-height: 1.5; font-weight: 400; }
+  .t-body-sm { font-family: var(--ff-display); font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--text-2); }
+  .t-caption { font-family: var(--ff-display); font-size: 12px; line-height: 1.35; color: var(--text-3); }
+  .t-numeric-hero {
+    font-family: var(--ff-mono); font-weight: 700;
+    font-size: 72px; line-height: 1; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-numeric-tab {
+    font-family: var(--ff-mono); font-weight: 500;
+    font-size: 18px; font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .t-mono-label {
+    font-family: var(--ff-mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-2);
+  }
+
+  /* Showcase block (scoreboard) */
+  .showcase {
+    margin: 24px 0 36px;
+    background: var(--racha-ink);
+    color: var(--racha-sand);
+    border-radius: var(--r-xl);
+    padding: 32px 28px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .showcase::before {
+    content: "LIVE · 3º TEMPO";
+    position: absolute; top: 14px; left: 18px;
+    font-family: var(--ff-mono); font-size: 10px; letter-spacing: 0.2em;
+    color: var(--racha-lime);
+  }
+  .showcase::after {
+    content: "ROD.03 · 16.ABR.26";
+    position: absolute; top: 14px; right: 18px;
+    font-family: var(--ff-mono); font-size: 10px; letter-spacing: 0.2em;
+    color: rgba(245,239,226,0.5);
+  }
+  .sc-team {
+    display: flex; align-items: center; gap: 14px; min-width: 0;
+  }
+  .sc-team.rev { flex-direction: row-reverse; text-align: right; }
+  .sc-team > div:not(.sc-crest) { min-width: 0; }
+  .sc-crest {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 20px; letter-spacing: -0.02em;
+    flex: 0 0 auto;
+  }
+  .sc-team h3 {
+    margin: 0;
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 17px; text-transform: uppercase; letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sc-team .meta {
+    font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.1em;
+    color: rgba(245,239,226,0.6); text-transform: uppercase;
+  }
+  .sc-score {
+    display: flex; align-items: baseline; gap: 8px;
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 60px; line-height: 1; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+  .sc-score span { color: rgba(245,239,226,0.5); font-size: 20px; }
+
+  .stack {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 28px; margin-top: 12px;
+  }
+
+  .pair-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px 22px;
+    background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+  }
+  .pair-card h4 {
+    margin: 0 0 6px;
+    font-family: var(--ff-cond); text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; color: var(--text-2);
+  }
+  .pair-card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; }
+  .pair-card .row + .row { border-top: 1px dashed var(--border-soft); }
+  .pair-card .label { font-family: var(--ff-mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">02 · Type</div>
+  <div class="ds-eyebrow">Tipografia · Archivo + Narrow + Mono</div>
+  <h1 class="ds-title">Tipografia <em>de chuteira</em></h1>
+  <p class="ds-subtitle">Archivo para números e manchetes — pesada, geométrica, legível em telas pequenas. Archivo Narrow para etiquetas e nomes de jogadores (economiza espaço em tabelas). JetBrains Mono para placares, tempo e dados tabulares.</p>
+
+  <!-- Scoreboard showcase -->
+  <div class="showcase">
+    <div class="sc-team">
+      <div class="sc-crest" style="background:#F4C430;color:#0A0E12">JU</div>
+      <div>
+        <h3>Jumentus</h3>
+        <div class="meta">Viana · Robinho · Jander</div>
+      </div>
+    </div>
+    <div class="sc-score">
+      2 <span>×</span> 1
+    </div>
+    <div class="sc-team rev">
+      <div class="sc-crest" style="background:#1B4D8C;color:#fff">HP</div>
+      <div>
+        <h3>Horriver P.</h3>
+        <div class="meta">Bibo · Fred · Gleison</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scale -->
+  <div class="type-grid">
+    <div class="meta"><strong>Display XL</strong>Archivo / 900 / 84px<br>hero · pdf cover</div>
+    <div class="t-display-xl">Rodada 03</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Display L</strong>Archivo / 900 / 56px<br>page title</div>
+    <div class="t-display-l">Areias do Polo <em style="font-family:var(--ff-cond);font-style:italic;font-weight:600">/ 2026</em></div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Display M</strong>Archivo / 800 / 36px<br>card title</div>
+    <div class="t-display-m">Tabela da temporada</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Heading</strong>Archivo Narrow / 700 / 22px uc<br>team name · section</div>
+    <div class="t-heading">Artilheiros · Rodada 03</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Eyebrow</strong>Archivo Narrow / 600 / 14px uc<br>category label</div>
+    <div class="t-subheading">Semana 3 · 16.abr.26</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Numeric Hero</strong>JetBrains Mono / 700 / 72px<br>score · big stat</div>
+    <div class="t-numeric-hero">38<span style="color:var(--text-3);font-size:28px">,00</span></div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Numeric Tab</strong>JetBrains Mono / 500 / 18px<br>tables · rankings</div>
+    <div class="t-numeric-tab">01 · 81,75 &nbsp;·&nbsp; 02 · 75,25 &nbsp;·&nbsp; 03 · 49,50 &nbsp;·&nbsp; 04 · 47,25</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Body</strong>Archivo / 400 / 16px<br>default paragraph</div>
+    <div class="t-body">Viana marcou 3 gols, deu 2 assistências e sofreu uma <em>puta</em> cabeçada do Robinho no segundo tempo. Noite de racha na Areias do Polo.</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Body SM</strong>Archivo / 400 / 14px<br>secondary</div>
+    <div class="t-body-sm">Regra de bônus: 2 gols = +1,00 · 3 gols = +2,00 · 4 gols = +3,00 · ≥5 gols = +4,00.</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Caption</strong>Archivo / 400 / 12px<br>helpers · timestamps</div>
+    <div class="t-caption">Atualizado há 2 min · capturado por @organizador</div>
+  </div>
+  <div class="type-grid">
+    <div class="meta"><strong>Mono Label</strong>JetBrains Mono / 400 / 11px uc<br>column headers · chips</div>
+    <div class="t-mono-label">GOL · ASS · CA · CV · DES · GAR · PUTA</div>
+  </div>
+
+  <!-- Pairing examples -->
+  <div class="stack">
+    <div class="pair-card">
+      <h4>Pairing · Header + Data</h4>
+      <div class="row">
+        <div>
+          <div class="t-mono-label">Artilheiro</div>
+          <div style="font-family:var(--ff-cond);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:0.02em;">Viana</div>
+        </div>
+        <div class="t-numeric-tab">13 gols</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="t-mono-label">Garçom</div>
+          <div style="font-family:var(--ff-cond);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:0.02em;">Mauro</div>
+        </div>
+        <div class="t-numeric-tab">26 ass.</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="t-mono-label">Desarmador</div>
+          <div style="font-family:var(--ff-cond);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:0.02em;">Araujo</div>
+        </div>
+        <div class="t-numeric-tab">11 des.</div>
+      </div>
+    </div>
+
+    <div class="pair-card">
+      <h4>Pairing · Rank Row</h4>
+      <div class="row" style="align-items:center">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-family:var(--ff-mono);font-weight:700;font-size:14px;color:var(--text-3);">01</span>
+          <span style="font-family:var(--ff-cond);font-weight:700;font-size:17px;text-transform:uppercase;">Robinho</span>
+          <span style="font-family:var(--ff-mono);font-size:10px;color:var(--text-3);background:var(--bg-sunk);padding:2px 6px;border-radius:4px;">JU</span>
+        </div>
+        <div class="t-numeric-tab" style="font-weight:700">81,75</div>
+      </div>
+      <div class="row" style="align-items:center">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-family:var(--ff-mono);font-weight:700;font-size:14px;color:var(--text-3);">02</span>
+          <span style="font-family:var(--ff-cond);font-weight:700;font-size:17px;text-transform:uppercase;">Viana</span>
+          <span style="font-family:var(--ff-mono);font-size:10px;color:var(--text-3);background:var(--bg-sunk);padding:2px 6px;border-radius:4px;">JU</span>
+        </div>
+        <div class="t-numeric-tab" style="font-weight:700">75,25</div>
+      </div>
+      <div class="row" style="align-items:center">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-family:var(--ff-mono);font-weight:700;font-size:14px;color:var(--text-3);">03</span>
+          <span style="font-family:var(--ff-cond);font-weight:700;font-size:17px;text-transform:uppercase;">Araujo</span>
+          <span style="font-family:var(--ff-mono);font-size:10px;color:var(--text-3);background:var(--bg-sunk);padding:2px 6px;border-radius:4px;">RM</span>
+        </div>
+        <div class="t-numeric-tab" style="font-weight:700">49,50</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · tipografia</div>
+</main>
+</body>
+</html>

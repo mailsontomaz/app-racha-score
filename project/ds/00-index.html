@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Racha Score — Design System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { padding: 40px 56px 80px; }
+  .hero {
+    background: var(--racha-ink); color: var(--racha-sand);
+    border-radius: var(--r-2xl); padding: 40px 44px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(245,239,226,0.08) 1px, transparent 0);
+    background-size: 6px 6px;
+  }
+  .hero__row { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; position: relative; z-index: 1; }
+  .hero__eyebrow {
+    font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.3em;
+    color: var(--racha-lime); text-transform: uppercase;
+  }
+  .hero__title {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 72px; line-height: 0.92; letter-spacing: -0.03em; margin: 8px 0 6px;
+    color: #F5EFE2;
+  }
+  .hero__title em { font-style: normal; color: var(--racha-lime); }
+  .hero__sub { font-size: 15px; color: rgba(245,239,226,0.7); max-width: 54ch; }
+  .hero__mark {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: var(--racha-lime); border: 3px solid var(--racha-sand);
+    display: grid; place-items: center;
+  }
+  .hero__mark svg { width: 80px; height: 80px; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px;
+  }
+  .tile {
+    border: 1.5px solid var(--border); border-radius: var(--r-lg);
+    background: var(--bg-elev); padding: 20px 22px;
+    box-shadow: var(--e-sticker);
+    text-decoration: none; color: var(--text);
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .tile:hover { transform: translate(-1px,-2px); box-shadow: 0 4px 0 0 var(--text); }
+  .tile__num {
+    font-family: var(--ff-mono); font-size: 11px;
+    letter-spacing: 0.18em; color: var(--text-3);
+  }
+  .tile__title {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 26px; letter-spacing: -0.02em; line-height: 1;
+  }
+  .tile__desc { font-size: 13px; color: var(--text-2); }
+  .tile__tag {
+    margin-top: auto; font-family: var(--ff-mono); font-size: 10px;
+    color: var(--text-3); letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .tile--accent { background: var(--racha-lime); }
+
+  .section {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-2); margin: 36px 0 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section::before { content:""; width: 30px; height: 1.5px; background: var(--text); }
+
+  .principles {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .prin {
+    border: 1.5px solid var(--border); border-radius: var(--r-md);
+    background: var(--bg-elev); padding: 14px 16px;
+    box-shadow: var(--e-sticker);
+  }
+  .prin .n { font-family: var(--ff-mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.18em; }
+  .prin h4 { margin: 4px 0 4px; font-family: var(--ff-cond); text-transform: uppercase; font-size: 15px; letter-spacing: 0.02em; }
+  .prin p { margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+
+  .foot {
+    margin-top: 48px;
+    display: flex; justify-content: space-between;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.14em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero__row">
+    <div>
+      <div class="hero__eyebrow">Design System · v0.1</div>
+      <h1 class="hero__title">Racha<em>.</em></h1>
+      <div class="hero__sub">Kit de design pro app mobile do racha Areias do Polo — captura de gols, assistências, putas e frangos em tempo real. Fim de noite: exporta PDF bonito pra turma do zap.</div>
+    </div>
+    <div class="hero__mark">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="#0A0E12" stroke-width="4"/>
+        <path d="M50 6 L58 34 L88 36 L64 54 L72 82 L50 64 L28 82 L36 54 L12 36 L42 34 Z" fill="#0A0E12"/>
+        <circle cx="50" cy="50" r="8" fill="#D4FF3A" stroke="#0A0E12" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="section">Cartas do sistema</div>
+<div class="grid">
+  <a class="tile" href="01-colors.html">
+    <div class="tile__num">01 · COLORS</div>
+    <div class="tile__title">Cores da várzea</div>
+    <div class="tile__desc">Sand + Ink + Lime; amarelo Jumentus, vermelho Real, azul Horriver. Semântica + distribuição.</div>
+    <div class="tile__tag">4 brand · 3 times · 4 status</div>
+  </a>
+  <a class="tile" href="02-type.html">
+    <div class="tile__num">02 · TYPE</div>
+    <div class="tile__title">Tipografia de chuteira</div>
+    <div class="tile__desc">Archivo (display) + Archivo Narrow (labels) + JetBrains Mono (placar & dados tabulares).</div>
+    <div class="tile__tag">11 estilos · 3 fontes</div>
+  </a>
+  <a class="tile" href="03-spacing.html">
+    <div class="tile__num">03 · SPACE</div>
+    <div class="tile__title">Sistema de medidas</div>
+    <div class="tile__desc">Escala 4px, raios, elevação figurinha, motion, densidade compacta/espaçosa.</div>
+    <div class="tile__tag">10 steps · 8 raios · 6 sombras</div>
+  </a>
+  <a class="tile tile--accent" href="04-brand.html">
+    <div class="tile__num">04 · BRAND</div>
+    <div class="tile__title">Identidade + escudos</div>
+    <div class="tile__desc">Logo, 3 escudos de time, escalas e léxico da várzea (puta, frango, garçom, bet…).</div>
+    <div class="tile__tag">1 logo · 3 crests · 6 termos</div>
+  </a>
+  <a class="tile" href="05-components-base.html">
+    <div class="tile__num">05 · BASE</div>
+    <div class="tile__title">Peças de controle</div>
+    <div class="tile__desc">Botões, chips, inputs, steppers, toggles, segmented. Hit target 44px+.</div>
+    <div class="tile__tag">7 átomos</div>
+  </a>
+  <a class="tile" href="06-components-match.html">
+    <div class="tile__num">06 · MATCH</div>
+    <div class="tile__title">Peças da ficha</div>
+    <div class="tile__desc">Scoreboard live, player row, timeline, match card, ranking, preview PDF.</div>
+    <div class="tile__tag">8 componentes</div>
+  </a>
+  <a class="tile tile--accent" href="07-states.html">
+    <div class="tile__num">07 · STATES</div>
+    <div class="tile__title">Estados & feedback</div>
+    <div class="tile__desc">Empty states, skeleton, toasts, diálogos de confirmação e celebração de gol.</div>
+    <div class="tile__tag">5 padrões</div>
+  </a>
+</div>
+
+<div class="section">Telas do app</div>
+<div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+  <a class="tile" href="../app/home.html">
+    <div class="tile__num">APP · 01</div>
+    <div class="tile__title">Home</div>
+    <div class="tile__desc">Score do jogador, stats da rodada, último jogo e top artilheiros.</div>
+    <div class="tile__tag">Dashboard</div>
+  </a>
+  <a class="tile" href="../app/live.html">
+    <div class="tile__num">APP · 02</div>
+    <div class="tile__title">Ao vivo</div>
+    <div class="tile__desc">Placar live, seletor de jogador, botões de evento e timeline.</div>
+    <div class="tile__tag">Captura</div>
+  </a>
+  <a class="tile" href="../app/ranking.html">
+    <div class="tile__num">APP · 03</div>
+    <div class="tile__title">Ranking</div>
+    <div class="tile__desc">Pódio, tabela completa por jogador ou time, destaque do usuário.</div>
+    <div class="tile__tag">Temporada</div>
+  </a>
+  <a class="tile" href="../app/export.html">
+    <div class="tile__num">APP · 04</div>
+    <div class="tile__title">Exportar</div>
+    <div class="tile__desc">Prévia do PDF, seletor de rodada, compartilhar no WhatsApp.</div>
+    <div class="tile__tag">Boletim</div>
+  </a>
+</div>
+
+<div class="section">Princípios</div>
+<div class="principles">
+  <div class="prin">
+    <div class="n">01</div>
+    <h4>Dedo gordo</h4>
+    <p>É de campo, mão suja. Toques &gt;44px, alvos grandes, undo óbvio, zero menu escondido.</p>
+  </div>
+  <div class="prin">
+    <div class="n">02</div>
+    <h4>Número rei</h4>
+    <p>O jogador quer ver os dados dele. Mono tabular, vírgula decimal, big number no topo.</p>
+  </div>
+  <div class="prin">
+    <div class="n">03</div>
+    <h4>Linguagem de boteco</h4>
+    <p>Puta, frango, garçom, bet — a UI fala como a galera fala. Termo corporativo não entra.</p>
+  </div>
+  <div class="prin">
+    <div class="n">04</div>
+    <h4>PDF como troféu</h4>
+    <p>No fim da noite sai um boletim imprimível bonito pro grupo do zap. É o output final.</p>
+  </div>
+</div>
+
+<div class="foot">
+  <span>Racha Score · v0.1 · apr.2026</span>
+  <span>Areias do Polo · temporada 2026</span>
+</div>
+
+</body>
+</html>

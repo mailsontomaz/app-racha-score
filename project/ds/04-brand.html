@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Marca & Escudos — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+  .section-label {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-2); margin: 28px 0 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content:""; width: 24px; height: 1.5px; background: var(--text); }
+  .section-label .count { font-family: var(--ff-mono); font-size:11px; color: var(--text-3); margin-left: auto; }
+
+  /* LOGO LOCKUP */
+  .lockup {
+    background: var(--racha-ink);
+    color: var(--racha-sand);
+    border-radius: var(--r-xl);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px; align-items: center;
+    position: relative; overflow: hidden;
+    box-shadow: var(--e-4);
+  }
+  .lockup::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(245,239,226,0.10) 1px, transparent 0);
+    background-size: 6px 6px; opacity: 0.8;
+  }
+  .logo-mark {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--racha-lime);
+    border: 3px solid var(--racha-sand);
+    display: grid; place-items: center;
+    position: relative; z-index: 1;
+  }
+  .logo-mark svg { width: 62px; height: 62px; }
+  .logo-words { position: relative; z-index: 1; }
+  .logo-words .line1 {
+    font-family: var(--ff-cond); font-weight: 600;
+    font-size: 11px; letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--racha-lime);
+    margin-bottom: 2px;
+  }
+  .logo-words .line2 {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 54px; line-height: 0.9; letter-spacing: -0.03em;
+  }
+  .logo-words .line3 {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 14px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(245,239,226,0.6);
+    margin-top: 6px;
+  }
+  .logo-words .line3 em {
+    font-style: normal; color: var(--racha-lime);
+  }
+
+  /* CRESTS */
+  .crests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .crest-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--bg-elev);
+    overflow: hidden;
+    box-shadow: var(--e-sticker);
+  }
+  .crest-head {
+    height: 180px;
+    display: grid; place-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .crest-head svg { width: 130px; height: 130px; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.15)); }
+  .crest-head::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 14px);
+    pointer-events: none;
+  }
+  .crest-body {
+    padding: 14px 18px 18px;
+    border-top: 1.5px solid var(--border);
+  }
+  .crest-body .name {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 22px; letter-spacing: -0.01em;
+  }
+  .crest-body .nick {
+    font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--text-3); text-transform: uppercase; margin-top: 2px;
+  }
+  .crest-body .stats {
+    display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .chip {
+    font-family: var(--ff-mono); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+  }
+  .chip.on { background: var(--racha-lime); }
+
+  /* CREST VARIANTS small */
+  .crest-mini-row {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 10px; margin-top: 6px;
+  }
+  .crest-mini {
+    aspect-ratio: 1;
+    display: grid; place-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--bg-elev);
+    box-shadow: var(--e-sticker);
+    position: relative;
+  }
+  .crest-mini svg { width: 60%; height: 60%; }
+  .crest-mini .size-lbl {
+    position: absolute; bottom: 4px;
+    font-family: var(--ff-mono); font-size: 9px;
+    color: var(--text-3); letter-spacing: 0.1em;
+  }
+
+  /* JARGON */
+  .jargon-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  .jargon {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--bg-elev);
+    padding: 12px 14px;
+    display: grid; grid-template-columns: 80px 1fr; gap: 14px;
+    box-shadow: var(--e-sticker);
+  }
+  .jargon .term {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 20px; letter-spacing: -0.01em;
+    display: flex; align-items: center;
+    border-right: 1.5px dashed var(--border-soft); padding-right: 14px;
+  }
+  .jargon .def {
+    font-size: 13px; color: var(--text-2); line-height: 1.4;
+  }
+  .jargon .def strong { color: var(--text); font-family: var(--ff-cond); text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; display: block; margin-bottom: 2px; }
+
+  /* TONE */
+  .tone {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
+  }
+  .tone-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md); background: var(--bg-elev);
+    padding: 14px 16px; box-shadow: var(--e-sticker);
+  }
+  .tone-card.do { background: #EAFBD9; }
+  .tone-card.dont { background: #FFE4DD; }
+  .tone-card h5 {
+    margin: 0 0 8px; font-family: var(--ff-cond);
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .tone-card p { margin: 6px 0; font-size: 13px; }
+
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">04 · Brand</div>
+  <div class="ds-eyebrow">Marca · Escudos · Voz</div>
+  <h1 class="ds-title">Racha <em>/ identidade</em></h1>
+  <p class="ds-subtitle">Identidade escolar-esportiva: o símbolo é uma bola reduzida a geometria, cercada por rótulos como caderneta de mesário. Escudos de time são ilustrados como carimbos — cheios de atitude, legíveis em 24px.</p>
+
+  <!-- LOCKUP -->
+  <div class="lockup">
+    <div class="logo-mark">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="#0A0E12" stroke-width="4"/>
+        <path d="M50 6 L58 34 L88 36 L64 54 L72 82 L50 64 L28 82 L36 54 L12 36 L42 34 Z" fill="#0A0E12"/>
+        <circle cx="50" cy="50" r="8" fill="#D4FF3A" stroke="#0A0E12" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="logo-words">
+      <div class="line1">Temporada 2026</div>
+      <div class="line2">Racha<span style="color:var(--racha-lime)">.</span></div>
+      <div class="line3">Areias do Polo <em>//</em> Liga dos amigos</div>
+    </div>
+  </div>
+
+  <!-- CRESTS -->
+  <div class="section-label">Escudos dos times <span class="count">3 opções por time · escolha 1</span></div>
+  <div class="crests-grid">
+
+    <!-- JUMENTUS -->
+    <div class="crest-card">
+      <div class="crest-head" style="background:#F4C430">
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M60 8 L108 30 L108 78 Q108 100 60 114 Q12 100 12 78 L12 30 Z" fill="#0A0E12" stroke="#0A0E12" stroke-width="3"/>
+          <path d="M60 14 L102 34 L102 76 Q102 95 60 108 Q18 95 18 76 L18 34 Z" fill="#F4C430"/>
+          <!-- jumento face -->
+          <ellipse cx="60" cy="64" rx="20" ry="24" fill="#0A0E12"/>
+          <ellipse cx="52" cy="40" rx="6" ry="14" fill="#0A0E12" transform="rotate(-18 52 40)"/>
+          <ellipse cx="68" cy="40" rx="6" ry="14" fill="#0A0E12" transform="rotate(18 68 40)"/>
+          <circle cx="53" cy="60" r="2.5" fill="#F4C430"/>
+          <circle cx="67" cy="60" r="2.5" fill="#F4C430"/>
+          <rect x="54" y="74" width="12" height="4" rx="2" fill="#F4C430"/>
+          <text x="60" y="102" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="10" fill="#0A0E12" letter-spacing="1">JUMENTUS</text>
+        </svg>
+      </div>
+      <div class="crest-body">
+        <div class="name">Jumentus</div>
+        <div class="nick">FC · teimoso · amarelo</div>
+        <div class="stats">
+          <span class="chip on">6 pts</span>
+          <span class="chip">2V</span>
+          <span class="chip">+3 sg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REAL MATISMO -->
+    <div class="crest-card">
+      <div class="crest-head" style="background:#E63946">
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M20 12 L100 12 L100 78 Q100 104 60 116 Q20 104 20 78 Z" fill="#0A0E12"/>
+          <path d="M24 16 L96 16 L96 77 Q96 100 60 111 Q24 100 24 77 Z" fill="#E63946"/>
+          <!-- cruz/coroa abstrata -->
+          <path d="M44 28 L60 22 L76 28 L78 42 L68 44 L68 56 L52 56 L52 44 L42 42 Z" fill="#FFD700" stroke="#0A0E12" stroke-width="2"/>
+          <circle cx="60" cy="34" r="3" fill="#E63946"/>
+          <rect x="52" y="62" width="16" height="22" fill="#fff" stroke="#0A0E12" stroke-width="2"/>
+          <rect x="56" y="66" width="8" height="14" fill="#0A0E12"/>
+          <text x="60" y="102" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="9" fill="#fff" letter-spacing="1">REAL MATISMO</text>
+        </svg>
+      </div>
+      <div class="crest-body">
+        <div class="name">Real Matismo</div>
+        <div class="nick">CF · reclamão · merengue</div>
+        <div class="stats">
+          <span class="chip">6 pts</span>
+          <span class="chip">2V</span>
+          <span class="chip">−5 sg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORRIVER PLATE -->
+    <div class="crest-card">
+      <div class="crest-head" style="background:#1B4D8C">
+        <svg viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="50" fill="#0A0E12"/>
+          <circle cx="60" cy="60" r="45" fill="#1B4D8C"/>
+          <path d="M8 60 L60 60" stroke="#fff" stroke-width="14"/>
+          <path d="M60 60 L112 60" stroke="#E63946" stroke-width="14"/>
+          <circle cx="60" cy="60" r="22" fill="#1B4D8C" stroke="#fff" stroke-width="3"/>
+          <text x="60" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#fff">HP</text>
+          <text x="60" y="104" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="9" fill="#fff" letter-spacing="1.5">HORRIVER PLATE</text>
+        </svg>
+      </div>
+      <div class="crest-body">
+        <div class="name">Horriver Plate</div>
+        <div class="nick">AC · banda · tricolor</div>
+        <div class="stats">
+          <span class="chip">6 pts</span>
+          <span class="chip">2V</span>
+          <span class="chip">+2 sg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI SIZES -->
+  <div class="section-label" style="margin-top:28px">Escala dos escudos <span class="count">avatar · lista · badge · favicon</span></div>
+  <div class="crest-mini-row">
+    <div class="crest-mini" style="background:#F4C430">
+      <svg viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="20" ry="24" fill="#0A0E12"/><ellipse cx="52" cy="40" rx="6" ry="14" fill="#0A0E12" transform="rotate(-18 52 40)"/><ellipse cx="68" cy="40" rx="6" ry="14" fill="#0A0E12" transform="rotate(18 68 40)"/></svg>
+      <span class="size-lbl">80</span>
+    </div>
+    <div class="crest-mini" style="background:#F4C430">
+      <svg viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="20" ry="24" fill="#0A0E12"/><ellipse cx="52" cy="40" rx="6" ry="14" fill="#0A0E12" transform="rotate(-18 52 40)"/><ellipse cx="68" cy="40" rx="6" ry="14" fill="#0A0E12" transform="rotate(18 68 40)"/></svg>
+      <span class="size-lbl">56</span>
+    </div>
+    <div class="crest-mini" style="background:#E63946">
+      <svg viewBox="0 0 120 120"><path d="M44 30 L60 24 L76 30 L78 44 L68 46 L68 58 L52 58 L52 46 L42 44 Z" fill="#FFD700"/></svg>
+      <span class="size-lbl">40</span>
+    </div>
+    <div class="crest-mini" style="background:#E63946">
+      <svg viewBox="0 0 120 120"><rect x="40" y="36" width="40" height="48" fill="#FFD700"/></svg>
+      <span class="size-lbl">32</span>
+    </div>
+    <div class="crest-mini" style="background:#1B4D8C">
+      <svg viewBox="0 0 120 120"><path d="M0 60 L60 60" stroke="#fff" stroke-width="16"/><path d="M60 60 L120 60" stroke="#E63946" stroke-width="16"/></svg>
+      <span class="size-lbl">24</span>
+    </div>
+    <div class="crest-mini" style="background:#1B4D8C">
+      <svg viewBox="0 0 120 120"><text x="60" y="78" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="58" fill="#fff">HP</text></svg>
+      <span class="size-lbl">16</span>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:28px">
+    <!-- JARGON -->
+    <div>
+      <div class="section-label">Léxico da várzea <span class="count">manter o sotaque</span></div>
+      <div class="jargon-grid">
+        <div class="jargon"><div class="term">PUTA</div><div class="def"><strong>s.f.</strong>Humilhação: rolou chapéu, caneta ou embaixadinha no marcador. Vale +1 no boletim.</div></div>
+        <div class="jargon"><div class="term">FRANGO</div><div class="def"><strong>s.m.</strong>Goleiro comeu. Gol bobo que passou por baixo, por cima ou entre as pernas.</div></div>
+        <div class="jargon"><div class="term">GARÇOM</div><div class="def"><strong>s.m.</strong>O assistidor da rodada. Quem serve mais bolas gols — igual garçom no boteco.</div></div>
+        <div class="jargon"><div class="term">BET</div><div class="def"><strong>s.m.</strong>Bicho-papão. Jogador que resolveu sozinho — drible, gol e assistência no mesmo lance.</div></div>
+        <div class="jargon"><div class="term">DES. FAKE</div><div class="def"><strong>adj.</strong>Desarme que não foi desarme de verdade — entrou de sola mas a bola já tinha saído.</div></div>
+        <div class="jargon"><div class="term">SIT</div><div class="def"><strong>s.f.</strong>Situação: cara-a-cara perdido, chance clara desperdiçada. Conta negativo.</div></div>
+      </div>
+    </div>
+
+    <!-- TONE -->
+    <div>
+      <div class="section-label">Tom de voz <span class="count">como a UI fala</span></div>
+      <div class="tone">
+        <div class="tone-card do">
+          <h5>✓ Faz</h5>
+          <p>"Viana meteu 3 e uma <b>puta</b> no Bibo"</p>
+          <p>"Rodada 03 · 16.abr · foi no talo"</p>
+          <p>"Fechar racha e exportar boletim"</p>
+        </div>
+        <div class="tone-card dont">
+          <h5>✕ Não faz</h5>
+          <p>"O atleta Viana anotou três gols na partida"</p>
+          <p>"Rodada Número 3 — Data: 16/04/2026"</p>
+          <p>"Finalizar sessão e gerar relatório"</p>
+        </div>
+        <div class="tone-card do">
+          <h5>✓ Faz</h5>
+          <p>Frases curtas, crase opcional</p>
+          <p>Usa "mandar", "meter", "comer frango"</p>
+          <p>Números em vírgula: 31,25</p>
+        </div>
+        <div class="tone-card dont">
+          <h5>✕ Não faz</h5>
+          <p>Termos corporativos ("usuário", "sessão")</p>
+          <p>Emoji em botão primário</p>
+          <p>Ponto decimal (31.25) — é PT-BR</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · marca</div>
+</main>
+</body>
+</html>

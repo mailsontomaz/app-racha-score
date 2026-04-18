@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Estados & Feedback — Racha Score</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .ds-card { padding: 48px 56px 72px; }
+
+  .section-label {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-2); margin: 32px 0 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content:""; width: 24px; height: 1.5px; background: var(--text); }
+
+  /* ── Grid layouts ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  /* ── Empty states ── */
+  .empty {
+    border: 1.5px dashed var(--border-soft);
+    border-radius: var(--r-xl);
+    background: var(--bg-elev);
+    padding: 40px 24px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    text-align: center;
+  }
+  .empty__icon {
+    font-size: 40px; line-height: 1;
+    width: 72px; height: 72px;
+    background: var(--bg-sunk);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1.5px solid var(--border-soft);
+  }
+  .empty__title {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 20px; letter-spacing: -0.01em;
+    margin-top: 4px;
+  }
+  .empty__body {
+    font-size: 13px; color: var(--text-2); line-height: 1.5;
+    max-width: 28ch;
+  }
+  .empty__cta {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 9px 20px; border-radius: var(--r-pill);
+    border: 2px solid var(--text);
+    background: var(--racha-lime);
+    cursor: pointer; margin-top: 6px;
+    box-shadow: var(--e-sticker);
+  }
+
+  /* ── Skeleton ── */
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  .skel {
+    background: linear-gradient(90deg,
+      var(--bg-sunk) 25%,
+      var(--bg-elev) 50%,
+      var(--bg-sunk) 75%
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: var(--r-sm);
+  }
+  .skel-card {
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--r-lg);
+    background: var(--bg-elev);
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .skel-row { display: flex; align-items: center; gap: 10px; }
+  .skel-circle { border-radius: 50%; flex-shrink: 0; }
+
+  /* ── Toasts ── */
+  .toast-stack { display: flex; flex-direction: column; gap: 10px; }
+  .toast {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--r-lg);
+    border: 1.5px solid var(--border);
+    background: var(--bg-elev);
+    box-shadow: var(--e-3);
+    max-width: 360px;
+  }
+  .toast__icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .toast__title {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .toast__body { font-size: 12px; color: var(--text-2); margin-top: 1px; }
+  .toast__close {
+    margin-left: auto; font-family: var(--ff-mono);
+    font-size: 11px; color: var(--text-3);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .toast--success { border-color: var(--success); }
+  .toast--success .toast__icon { background: rgba(25,195,125,0.12); }
+  .toast--error   { border-color: var(--danger); }
+  .toast--error   .toast__icon { background: rgba(255,91,58,0.12); }
+  .toast--warn    { border-color: var(--warn); }
+  .toast--warn    .toast__icon { background: rgba(255,176,32,0.12); }
+  .toast--info    { border-color: var(--info); }
+  .toast--info    .toast__icon { background: rgba(45,184,255,0.12); }
+
+  /* ── Dialog ── */
+  .dialog-wrap {
+    background: rgba(10,14,18,0.5);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dialog {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: var(--e-4);
+    padding: 24px;
+    width: 300px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .dialog__icon {
+    font-size: 32px; line-height: 1;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(255,91,58,0.1);
+    display: grid; place-items: center;
+  }
+  .dialog__title {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 20px; letter-spacing: -0.01em;
+  }
+  .dialog__body { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+  .dialog__actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .dialog__btn {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em;
+    height: 44px; border-radius: var(--r-pill);
+    border: 2px solid var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dialog__btn--primary { background: var(--racha-coral); color: #fff; border-color: var(--racha-coral); box-shadow: var(--e-sticker); }
+  .dialog__btn--ghost   { background: transparent; border-color: var(--border-soft); color: var(--text-2); }
+
+  /* ── Goal celebration ── */
+  .celebration {
+    background: var(--racha-ink);
+    border-radius: var(--r-xl);
+    padding: 36px 32px;
+    text-align: center;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+  }
+  .celebration::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(212,255,58,0.12) 1px, transparent 0);
+    background-size: 8px 8px;
+  }
+  .celebration__emoji {
+    font-size: 56px; line-height: 1; position: relative; z-index: 1;
+  }
+  .celebration__title {
+    font-family: var(--ff-display); font-weight: 900;
+    font-size: 40px; letter-spacing: -0.02em; line-height: 0.95;
+    color: var(--racha-lime); position: relative; z-index: 1;
+  }
+  .celebration__sub {
+    font-family: var(--ff-cond); font-weight: 700;
+    font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--racha-sand); position: relative; z-index: 1;
+  }
+  .celebration__detail {
+    font-family: var(--ff-mono); font-size: 11px;
+    color: rgba(245,239,226,0.5); letter-spacing: 0.1em; text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Status badge row ── */
+  .status-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .badge {
+    font-family: var(--ff-mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; }
+  .badge--success { background: rgba(25,195,125,0.12); color: var(--success); border-color: rgba(25,195,125,0.3); }
+  .badge--success i { background: var(--success); }
+  .badge--warn    { background: rgba(255,176,32,0.12); color: #B07A00; border-color: rgba(255,176,32,0.3); }
+  .badge--warn i  { background: var(--warn); }
+  .badge--danger  { background: rgba(255,91,58,0.12); color: var(--danger); border-color: rgba(255,91,58,0.3); }
+  .badge--danger i { background: var(--danger); }
+  .badge--info    { background: rgba(45,184,255,0.12); color: #007BB5; border-color: rgba(45,184,255,0.3); }
+  .badge--info i  { background: var(--info); }
+  .badge--live    { background: var(--racha-coral); color: #fff; border-color: var(--racha-coral); }
+  .badge--live i  { background: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .tagline {
+    position: absolute; left: 56px; bottom: 24px;
+    font-family: var(--ff-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="ds-card">
+  <div class="ds-card__grain"></div>
+  <div class="ds-meta">07 · States</div>
+  <div class="ds-eyebrow">Feedback · Estados · Confirmações</div>
+  <h1 class="ds-title">Estados <em>& feedback</em></h1>
+  <p class="ds-subtitle">Tela vazia, skeleton de carregamento, toasts de confirmação, diálogos de ação destrutiva e celebração de gol. O loop completo de comunicação com o jogador.</p>
+
+  <!-- STATUS BADGES -->
+  <div class="section-label">Badges de status</div>
+  <div class="status-row">
+    <span class="badge badge--success"><i></i>Gol registrado</span>
+    <span class="badge badge--warn"><i></i>Cartão amarelo</span>
+    <span class="badge badge--danger"><i></i>Frango</span>
+    <span class="badge badge--info"><i></i>3 jogadores</span>
+    <span class="badge badge--live"><i></i>Ao vivo</span>
+  </div>
+
+  <!-- EMPTY STATES -->
+  <div class="section-label">Estados vazios</div>
+  <div class="grid-2">
+    <div class="empty">
+      <div class="empty__icon">⚽</div>
+      <div class="empty__title">Nenhum racha ainda</div>
+      <div class="empty__body">Crie a primeira rodada e começa a capturar os dados da galera.</div>
+      <button class="empty__cta">Começar rodada</button>
+    </div>
+    <div class="empty">
+      <div class="empty__icon">📋</div>
+      <div class="empty__title">Sem jogadores</div>
+      <div class="empty__body">Adicione os jogadores da pelada para registrar gols e assistências.</div>
+      <button class="empty__cta">Adicionar jogadores</button>
+    </div>
+  </div>
+
+  <!-- SKELETON -->
+  <div class="section-label">Loading · skeleton</div>
+  <div class="grid-2">
+    <div class="skel-card">
+      <div class="skel-row">
+        <div class="skel skel-circle" style="width:40px;height:40px"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <div class="skel" style="height:13px;width:70%"></div>
+          <div class="skel" style="height:10px;width:45%"></div>
+        </div>
+        <div class="skel" style="width:40px;height:18px;border-radius:4px"></div>
+      </div>
+      <div class="skel-row">
+        <div class="skel skel-circle" style="width:40px;height:40px"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <div class="skel" style="height:13px;width:55%"></div>
+          <div class="skel" style="height:10px;width:40%"></div>
+        </div>
+        <div class="skel" style="width:40px;height:18px;border-radius:4px"></div>
+      </div>
+      <div class="skel-row">
+        <div class="skel skel-circle" style="width:40px;height:40px"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <div class="skel" style="height:13px;width:80%"></div>
+          <div class="skel" style="height:10px;width:50%"></div>
+        </div>
+        <div class="skel" style="width:40px;height:18px;border-radius:4px"></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="skel" style="height:100px;border-radius:var(--r-xl)"></div>
+      <div class="grid-2" style="gap:8px">
+        <div class="skel" style="height:72px;border-radius:var(--r-lg)"></div>
+        <div class="skel" style="height:72px;border-radius:var(--r-lg)"></div>
+        <div class="skel" style="height:72px;border-radius:var(--r-lg)"></div>
+        <div class="skel" style="height:72px;border-radius:var(--r-lg)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="section-label">Toasts & notificações</div>
+  <div class="toast-stack">
+    <div class="toast toast--success">
+      <div class="toast__icon">⚽</div>
+      <div>
+        <div class="toast__title">Gol registrado!</div>
+        <div class="toast__body">Viana · Jumentus · JU 3–1 HP</div>
+      </div>
+      <div class="toast__close">✕</div>
+    </div>
+    <div class="toast toast--warn">
+      <div class="toast__icon">🟨</div>
+      <div>
+        <div class="toast__title">Cartão amarelo</div>
+        <div class="toast__body">Araujo · Real Matismo · 2º tempo</div>
+      </div>
+      <div class="toast__close">✕</div>
+    </div>
+    <div class="toast toast--error">
+      <div class="toast__icon">⚠️</div>
+      <div>
+        <div class="toast__title">Erro ao salvar</div>
+        <div class="toast__body">Sem conexão. Tenta de novo.</div>
+      </div>
+      <div class="toast__close">✕</div>
+    </div>
+    <div class="toast toast--info">
+      <div class="toast__icon">ℹ️</div>
+      <div>
+        <div class="toast__title">Última ação desfeita</div>
+        <div class="toast__body">Gol do Robinho removido.</div>
+      </div>
+      <div class="toast__close">✕</div>
+    </div>
+  </div>
+
+  <!-- DIALOG + CELEBRATION -->
+  <div class="section-label">Diálogos & celebração</div>
+  <div class="grid-2">
+    <div class="dialog-wrap">
+      <div class="dialog">
+        <div class="dialog__icon">🔒</div>
+        <div class="dialog__title">Encerrar jogo?</div>
+        <div class="dialog__body">Depois de encerrado não dá pra registrar mais eventos. O placar final fica salvo.</div>
+        <div class="dialog__actions">
+          <button class="dialog__btn dialog__btn--primary">Encerrar jogo</button>
+          <button class="dialog__btn dialog__btn--ghost">Continuar jogando</button>
+        </div>
+      </div>
+    </div>
+    <div class="celebration">
+      <div class="celebration__emoji">⚽</div>
+      <div class="celebration__title">GOOOOL!</div>
+      <div class="celebration__sub">Viana meteu mais uma</div>
+      <div class="celebration__detail">JU · 3º tempo · 4–1</div>
+    </div>
+  </div>
+
+  <div class="tagline">Racha Score · v0.1 · estados</div>
+</main>
+</body>
+</html>
